@@ -4506,28 +4506,27 @@
     .get-touch-tab {
       writing-mode: vertical-rl;
       text-orientation: mixed;
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
-      border-right: 0;
+      border: 0;
       border-radius: 12px 0 0 12px;
       padding: 16px 10px;
-      background: linear-gradient(180deg, rgba(235, 206, 134, 0.84), rgba(214, 179, 98, 0.84));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #0A193D;
+      background: rgba(227 221 182);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      color: #000000;
       font-family: var(--font-display);
       font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: -4px 8px 24px rgba(10, 25, 61, 0.22);
+      box-shadow: -4px 8px 24px rgba(10, 25, 61, 0.18);
       transition: background 0.22s ease, padding 0.22s ease, box-shadow 0.22s ease;
     }
 
     .get-touch-tab:hover,
     .get-touch-dock.is-open .get-touch-tab {
-      background: linear-gradient(180deg, rgba(242, 217, 148, 0.96), rgba(224, 189, 106, 0.96));
-      box-shadow: -6px 10px 28px rgba(10, 25, 61, 0.28);
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: -6px 10px 28px rgba(10, 25, 61, 0.24);
     }
 
     .get-touch-panel {
@@ -4572,12 +4571,42 @@
       pointer-events: none;
     }
 
-    .get-touch-dock:hover .get-touch-panel,
     .get-touch-dock.is-open .get-touch-panel {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transform: translateY(-50%) translateX(0) scale(1);
+    }
+
+    .get-touch-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(10, 25, 61, 0.86);
+      color: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .get-touch-close:hover {
+      background: #DC2626;
+      transform: scale(1.08);
+    }
+
+    .get-touch-close svg {
+      width: 14px;
+      height: 14px;
+      display: block;
     }
 
     .get-touch-head {
@@ -4659,7 +4688,7 @@
       cursor: pointer;
     }
 
-    .get-touch-field .get-touch-code + input {
+    .get-touch-field .get-touch-code+input {
       padding-left: 0.7rem;
     }
 
@@ -8511,10 +8540,17 @@
   <!-- Right Fixed Transparent Get In Touch Dock -->
   <div class="get-touch-dock" id="getTouchDock">
     <button type="button" class="get-touch-tab" id="getTouchTab" aria-expanded="false"
-      aria-controls="getTouchPanel">ADMISSION 2027-28</button>
-    <div class="get-touch-panel" id="getTouchPanel" role="dialog" aria-label="Admission 2027-28">
+      aria-controls="getTouchPanel">ADMISSION NOW 2026-27</button>
+    <div class="get-touch-panel" id="getTouchPanel" role="dialog" aria-label="Admission Now 2026-27">
+      <button type="button" class="get-touch-close" id="getTouchClose" aria-label="Close form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
       <div class="get-touch-head">
-        <h3>ADMISSION 2027-28</h3>
+        <h3>ADMISSION NOW 2026-27</h3>
         <p>Fill in your details and our team will get back to you shortly.</p>
       </div>
       <form class="lead-form get-touch-form" data-source="Get In Touch Floating Form" novalidate>
@@ -8541,8 +8577,8 @@
         </div>
         <div class="get-touch-field">
           <span class="get-touch-code">+91</span>
-          <input name="mobile" type="tel" inputmode="numeric" placeholder="Your Mobile Number" aria-label="Mobile Number"
-            maxlength="15">
+          <input name="mobile" type="tel" inputmode="numeric" placeholder="Your Mobile Number"
+            aria-label="Mobile Number" maxlength="15">
         </div>
         <div class="get-touch-field">
           <span class="get-touch-ic" aria-hidden="true">
@@ -8606,8 +8642,9 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-      <button type="button" class="promo-popup-btn" id="promoPopupAction" aria-label="Open Admission 2027-28 Form">
-        <img src="images/promo-batch-popup.png" alt="January 2027 Batch - Stipend Based &amp; Free Industrial Training - Apply Now">
+      <button type="button" class="promo-popup-btn" i d="promoPopupAction" aria-label="Open Admission 2027-28 Form">
+        <img src="images/promo-batch-popup.png"
+          alt="January 2027 Batch - Stipend Based &amp; Free Industrial Training - Apply Now">
       </button>
     </div>
   </dialog>
@@ -9079,11 +9116,24 @@
 
       const getTouchDock = document.getElementById("getTouchDock");
       const getTouchTab = document.getElementById("getTouchTab");
+      const getTouchClose = document.getElementById("getTouchClose");
       if (getTouchDock && getTouchTab) {
         getTouchTab.addEventListener("click", e => {
           e.stopPropagation();
+          getTouchDock.classList.remove("is-dismissed");
           const open = getTouchDock.classList.toggle("is-open");
           getTouchTab.setAttribute("aria-expanded", String(open));
+        });
+        if (getTouchClose) {
+          getTouchClose.addEventListener("click", e => {
+            e.stopPropagation();
+            getTouchDock.classList.remove("is-open");
+            getTouchDock.classList.add("is-dismissed");
+            getTouchTab.setAttribute("aria-expanded", "false");
+          });
+        }
+        getTouchDock.addEventListener("mouseleave", () => {
+          getTouchDock.classList.remove("is-dismissed");
         });
         document.addEventListener("click", e => {
           if (!getTouchDock.contains(e.target)) {
