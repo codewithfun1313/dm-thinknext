@@ -1791,7 +1791,7 @@
       display: block;
       min-width: 0;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255);
+      border: 2px solid rgb(255, 255, 255);
       border-radius: 20px;
       background: #102b45;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
@@ -1853,7 +1853,7 @@
     .recognition-heading p {
       max-width: 570px;
       margin: 12px auto 0;
-      color: #000000;
+      color: #657684;
       font-size: 15px;
       line-height: 1.65;
     }
@@ -1891,7 +1891,7 @@
       margin: 0;
       padding: 18px;
       place-items: center;
-      border: 1px solid #5fbdff;
+      border: 1px solid #e4ebf0;
       border-radius: 16px;
       background: #ffffff;
       box-shadow: 0 8px 24px rgba(16, 43, 69, 0.06);
@@ -6137,6 +6137,7 @@
     }
 
     @media (max-width: 640px) {
+
       .hero-sub,
       main>section:not(.section-dark):not(.contact-section):not(.channels-section) .section-head .lede,
       .services-lead,
@@ -7479,7 +7480,7 @@
         <p class="honest-note"><strong>Transparent Commitment:</strong> We guarantee structured practical training and
           regular job interviews until placed—rather than misleading guarantees.</p>
         <div class="action-row">
-          <a class="btn btn-primary" href="#contact">Talk to a Career Advisor</a>
+          <button type="button" class="btn btn-primary" data-open-lead="counselling">Talk to a Career Advisor</button>
           <a class="btn btn-outline" href="https://www.thinknexttraining.com/careers.aspx">Careers at ThinkNEXT</a>
         </div>
       </div>
@@ -8976,7 +8977,8 @@
         workshop: { title: "Register for Free Workshop", sub: "Reserve your seat for the upcoming free hands-on workshop.", btn: "Reserve Workshop Seat" },
         callback: { title: "Request a Quick Call Back", sub: "Leave your number and our counselor will call you during working hours.", btn: "Get a Quick Call" },
         stipend: { title: "Check Stipend / Free Eligibility", sub: "Limited seats per batch based on eligibility.", btn: "Check My Eligibility" },
-        stream: { title: "Enquire About Training Stream", sub: "Share your details and our counselor will guide you on courses, fees & batches.", btn: "Submit Stream Enquiry" }
+        stream: { title: "Enquire About Training Stream", sub: "Share your details and our counselor will guide you on courses, fees & batches.", btn: "Submit Stream Enquiry" },
+        counselling: { title: "Free Career Counselling", sub: "Not sure which course fits you? Get honest guidance based on your stream and career goal.", btn: "Get Free Counselling" }
       };
 
       document.addEventListener("click", e => {
