@@ -1855,7 +1855,7 @@
     .recognition-heading p {
       max-width: 570px;
       margin: 12px auto 0;
-      color: #000000;
+      color: #657684;
       font-size: 15px;
       line-height: 1.65;
     }
@@ -1893,7 +1893,7 @@
       margin: 0;
       padding: 18px;
       place-items: center;
-      border: 1px solid #5bbbff;
+      border: 1px solid #e4ebf0;
       border-radius: 16px;
       background: #ffffff;
       box-shadow: 0 8px 24px rgba(16, 43, 69, 0.06);
@@ -1958,6 +1958,25 @@
       #programs .section-head h2 {
         text-align: center;
       }
+    }
+
+    #programs .action-row {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    #programs .btn-pill-dark {
+      background: rgba(10, 25, 61, 0.84);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px -10px rgba(10, 25, 61, 0.4);
+    }
+
+    #programs .btn-pill-dark:hover {
+      background: #0A193D;
+      border-color: #0A193D;
+      color: var(--white);
+      transform: translateY(-2px);
     }
 
     .track-grid {
@@ -7085,9 +7104,15 @@
         </div>
 
         <div class="action-row">
-          <button type="button" class="btn btn-primary" data-open-lead="stipend">Check Stipend / Free
-            Eligibility</button>
-          <a class="btn btn-ghost" href="#finder">Take 30-Sec Course Finder</a>
+          <a class="btn btn-pill-dark"
+            href="https://www.thinknexttraining.com/stipend-based-industrial-training.aspx">Stipend Based Industrial
+            Training</a>
+          <a class="btn btn-pill-dark"
+            href="https://www.thinknexttraining.com/free-industrial-training-in-chandigarh.aspx">Free Industrial
+            Training</a>
+          <a class="btn btn-pill-dark"
+            href="https://www.thinknexttraining.com/lp/summer-internship-jackpot-offer.aspx">Summer Internship</a>
+          <button type="button" class="btn btn-primary" data-open-lead="stipend">Check My Eligibility</button>
         </div>
       </div>
     </section>
