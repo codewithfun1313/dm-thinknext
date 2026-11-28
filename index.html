@@ -3866,30 +3866,124 @@
       color: var(--ink-soft);
     }
 
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .faq-aside {
+      position: sticky;
+      top: 120px;
+    }
+
+    .faq-aside .section-head {
+      text-align: left;
+      margin-bottom: 1.35rem;
+    }
+
+    .faq-aside .eyebrow {
+      margin-bottom: 0.55rem;
+    }
+
+    .faq-aside h2 {
+      font-size: 29px;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .faq-media {
+      max-width: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 20px 44px -20px rgba(11, 31, 71, 0.16);
+    }
+
+    .faq-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
     .faq-list {
-      max-width: 880px;
-      margin-inline: auto;
+      width: 100%;
+      margin-inline: 0;
+      counter-reset: faq;
+    }
+
+    @media (max-width: 900px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .faq-aside {
+        position: static;
+        top: auto;
+      }
+
+      .faq-aside .section-head {
+        text-align: center;
+      }
+
+      .faq-media {
+        width: 100%;
+        max-width: 280px;
+        margin-inline: auto;
+      }
     }
 
     .faq-list details {
+      counter-increment: faq;
       background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
       margin-bottom: 0.75rem;
       overflow: hidden;
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-list details[open] {
+      border-color: rgba(37, 99, 235, 0.25);
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.12);
     }
 
     .faq-list summary {
       cursor: pointer;
       list-style: none;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
-      gap: 1rem;
-      padding: 1.1rem 1.3rem;
-      font-weight: 700;
-      color: var(--navy);
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #0F172A;
+    }
+
+    .faq-list summary::before {
+      content: "0" counter(faq);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 24px;
+      padding: 0 0.45rem;
+      border-radius: 7px;
+      background: #EFF6FF;
+      color: #2563EB;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .faq-list details:nth-child(n+10) summary::before {
+      content: counter(faq);
     }
 
     .faq-list summary::-webkit-details-marker {
@@ -3898,16 +3992,18 @@
 
     .faq-list summary::after {
       content: "+";
-      width: 30px;
-      height: 30px;
+      margin-left: auto;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #0F172A;
       display: grid;
       place-items: center;
-      font-weight: 800;
+      font-weight: 700;
       flex: none;
-      transition: background-color 0.18s ease, color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .faq-list details[open] summary::after {
@@ -8219,32 +8315,41 @@
     <!-- About & FAQ -->
     <section id="about" class="section-alt">
       <div class="container">
-        <div class="section-head centered">
-          <span class="eyebrow">Frequently Asked Questions</span>
-          <h2>Quick answers before you begin</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Where is ThinkNEXT located and who can apply?</summary>
-            <div class="faq-answer">ThinkNEXT Technologies Private Limited is located at SCF 113, Sector 65, Phase 11,
-              Mohali (Tricity: Chandigarh, Mohali &amp; Panchkula). B.Tech, Diploma, BCA, MCA, MBA, BBA, B.Com students
-              and fresh graduates can apply in classroom or live online mode.</div>
-          </details>
-          <details>
-            <summary>Are stipend-based or free training seats available?</summary>
-            <div class="faq-answer">Yes, ThinkNEXT offers stipend-based options and a Zero Pay free industrial training
-              track for eligible candidates, subject to seat availability and selection criteria.</div>
-          </details>
-          <details>
-            <summary>What batch durations and timings are offered?</summary>
-            <div class="faq-answer">Programs are available for 6 months, 3 months, 6 weeks and 45 days, with weekday,
-              weekend, morning and evening options depending on the course.</div>
-          </details>
-          <details>
-            <summary>Can I attend a free demo class or get the syllabus first?</summary>
-            <div class="faq-answer">Yes. Click any "Book Free Demo" or "Download Syllabus" button on this page, call
-              78374-01000, or message on WhatsApp at 98772-03588.</div>
-          </details>
+        <div class="faq-layout">
+          <div class="faq-aside">
+            <div class="section-head">
+              <span class="eyebrow">Frequently Asked Questions</span>
+              <h2>Quick answers before you begin</h2>
+            </div>
+            <div class="faq-media">
+              <img src="images/faq-student.jpg" alt="Student thinking with frequently asked questions" loading="lazy">
+            </div>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Where is ThinkNEXT located and who can apply?</summary>
+              <div class="faq-answer">ThinkNEXT Technologies Private Limited is located at SCF 113, Sector 65, Phase 11,
+                Mohali (Tricity: Chandigarh, Mohali &amp; Panchkula). B.Tech, Diploma, BCA, MCA, MBA, BBA, B.Com
+                students
+                and fresh graduates can apply in classroom or live online mode.</div>
+            </details>
+            <details>
+              <summary>Are stipend-based or free training seats available?</summary>
+              <div class="faq-answer">Yes, ThinkNEXT offers stipend-based options and a Zero Pay free industrial
+                training
+                track for eligible candidates, subject to seat availability and selection criteria.</div>
+            </details>
+            <details>
+              <summary>What batch durations and timings are offered?</summary>
+              <div class="faq-answer">Programs are available for 6 months, 3 months, 6 weeks and 45 days, with weekday,
+                weekend, morning and evening options depending on the course.</div>
+            </details>
+            <details>
+              <summary>Can I attend a free demo class or get the syllabus first?</summary>
+              <div class="faq-answer">Yes. Click any "Book Free Demo" or "Download Syllabus" button on this page, call
+                78374-01000, or message on WhatsApp at 98772-03588.</div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
