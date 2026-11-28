@@ -2493,6 +2493,13 @@
       margin-bottom: 0.85rem;
     }
 
+    @media (max-width: 640px) {
+      #finder h2 {
+        font-size: 20px;
+        line-height: 1.25;
+      }
+    }
+
     #finder .lede {
       color: #CBD5E1;
       max-width: 48ch;
@@ -4496,9 +4503,10 @@
     .get-touch-dock {
       position: fixed;
       right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 955;
+      top: 50svh;
+      transform: translate3d(0, -50%, 0);
+      will-change: transform;
+      z-index: 970;
       display: flex;
       align-items: center;
     }
@@ -4508,13 +4516,13 @@
       text-orientation: mixed;
       border: 0;
       border-radius: 12px 0 0 12px;
-      padding: 16px 10px;
+      padding: 20px 14px;
       background: rgba(227 221 182);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       color: #000000;
       font-family: var(--font-display);
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -4534,6 +4542,10 @@
       right: calc(100% + 14px);
       top: 50%;
       width: min(315px, calc(100vw - 74px));
+      max-height: calc(100vh - 115px);
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
       padding: 16px;
       border-radius: 28px;
       background: rgba(115, 123, 134, 0.56);
@@ -4544,8 +4556,12 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(-50%) translateX(12px) scale(0.97);
+      transform: translateY(calc(-50% + 36px)) translateX(12px) scale(0.97);
       transition: opacity 0.24s var(--ease), transform 0.24s var(--ease), visibility 0.24s;
+    }
+
+    .get-touch-panel::-webkit-scrollbar {
+      display: none;
     }
 
     .get-touch-panel::before {
@@ -4575,7 +4591,7 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translateY(-50%) translateX(0) scale(1);
+      transform: translateY(calc(-50% + 36px)) translateX(0) scale(1);
     }
 
     .get-touch-close {
@@ -4727,8 +4743,8 @@
 
     @media (max-width: 640px) {
       .get-touch-tab {
-        padding: 12px 7px;
-        font-size: 0.68rem;
+        padding: 14px 10px;
+        font-size: 0.72rem;
         border-radius: 10px 0 0 10px;
       }
 
@@ -5947,6 +5963,10 @@
         word-spacing: -0.05em;
       }
 
+      .section-head.centered h2 {
+        text-align: center;
+      }
+
       .training-course-card .service-body h3 {
         font-size: 15px;
       }
@@ -6107,11 +6127,36 @@
     .next-step-card p,
     .about-company-copy p,
     .about-company-batch-note,
+    .about-cred-item,
     .faq-answer,
-    .channel-card p {
+    .channel-card p,
+    .media-news-sub {
       color: #262626;
       font-weight: 100;
       font-family: arial;
+    }
+
+    @media (max-width: 640px) {
+      .hero-sub,
+      main>section:not(.section-dark):not(.contact-section):not(.channels-section) .section-head .lede,
+      .services-lead,
+      .course-card p,
+      .service-body p,
+      .edge-card p,
+      .step-card p,
+      .vspot-subheading,
+      .vspot-card-desc,
+      .next-step-card p,
+      .about-company-copy p,
+      .about-company-batch-note,
+      .about-cred-item,
+      .faq-answer,
+      .channel-card p,
+      .media-news-sub {
+        color: #262626;
+        font-weight: 100;
+        font-family: arial;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -8642,7 +8687,7 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-      <button type="button" class="promo-popup-btn" i d="promoPopupAction" aria-label="Open Admission 2027-28 Form">
+      <button type="button" class="promo-popup-btn" id="promoPopupAction" aria-label="Open Admission Now 2026-27 Form">
         <img src="images/promo-batch-popup.png"
           alt="January 2027 Batch - Stipend Based &amp; Free Industrial Training - Apply Now">
       </button>
@@ -9171,13 +9216,17 @@
 
         if (promoPopupAction) {
           promoPopupAction.addEventListener("click", e => {
+            e.preventDefault();
             e.stopPropagation();
             promoPopup.close();
             if (getTouchDock && getTouchTab) {
-              getTouchDock.classList.add("is-open");
-              getTouchTab.setAttribute("aria-expanded", "true");
-              const firstInput = getTouchDock.querySelector('input[name="name"]');
-              if (firstInput) setTimeout(() => firstInput.focus(), 120);
+              requestAnimationFrame(() => {
+                getTouchDock.classList.remove("is-dismissed");
+                getTouchDock.classList.add("is-open");
+                getTouchTab.setAttribute("aria-expanded", "true");
+                const firstInput = getTouchDock.querySelector('input[name="name"]');
+                if (firstInput) setTimeout(() => firstInput.focus(), 150);
+              });
             }
           });
         }
