@@ -1893,7 +1893,7 @@
       margin: 0;
       padding: 18px;
       place-items: center;
-      border: 1px solid #7dc5f9 !important;
+      border: 1px solid #58b7fb !important;
       border-radius: 16px;
       background: #ffffff;
       box-shadow: 0 8px 24px rgba(16, 43, 69, 0.06);
@@ -5689,9 +5689,9 @@
       position: relative;
       overflow: hidden;
       padding: clamp(3.4rem, 2.6rem + 2.2vw, 4.8rem) 0;
-      background-color: #000000;
+      background-color: #0B4294;
       background-image:
-        linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
+        linear-gradient(rgba(11, 66, 148, 0.76), rgba(11, 66, 148, 0.76)),
         url("images/channels-bg.jpg");
       background-size: cover;
       background-position: center;
@@ -5952,7 +5952,38 @@
     }
 
     #leadDialog .lead-card {
+      position: relative;
+      overflow: hidden;
       box-shadow: none;
+    }
+
+    #leadDialog .lead-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--amber));
+    }
+
+    .modal-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFF1E6;
+      color: #EA580C;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .modal-icon-badge .ic {
+      width: 21px;
+      height: 21px;
+    }
+
+    #leadDialog .form-note svg {
+      color: #16A34A;
     }
 
     /* Global Responsive Polish Across All Devices */
@@ -7225,9 +7256,7 @@
         <div class="grid cols-4" id="popularGrid"></div>
         <div class="action-row">
           <a class="btn btn-outline" href="#training-streams">Browse All 71 Courses</a>
-          <button type="button" class="btn btn-primary" data-open-lead="syllabus"><svg class="ic" aria-hidden="true">
-              <use href="#i-download" />
-            </svg> Download Syllabus</button>
+          <button type="button" class="btn btn-primary" data-open-lead="counselling">Help Me Choose a Course</button>
         </div>
       </div>
     </section>
@@ -7458,6 +7487,17 @@
                 data-stream="Management Internship / Training (MBA / BBA / B.Com)">Enquire about this stream &rarr;</a>
             </div>
           </article>
+        </div>
+
+        <div class="action-row" style="margin-top: 2rem;">
+          <button type="button" class="btn btn-primary" data-open-lead="syllabus"><svg class="ic" aria-hidden="true">
+              <use href="#i-download" />
+            </svg> Download Syllabus</button>
+          <a class="btn btn-wa"
+            href="https://wa.me/919877203588?text=Hi%20I%20am%20interested%20in%20ThinkNEXT%20Training%2FInternship.%20Please%20contact%20me%20as%20soon%20as%20possible"
+            target="_blank" rel="noopener" data-at="courses"><svg class="ic" aria-hidden="true">
+              <use href="#i-wa" />
+            </svg> Ask on WhatsApp</a>
         </div>
 
       </div>
@@ -8780,26 +8820,37 @@
   <dialog id="leadDialog" aria-labelledby="leadDialogTitle">
     <div class="lead-card">
       <button type="button" class="modal-close" id="closeLeadDialog" aria-label="Close popup">×</button>
+      <span class="modal-icon-badge" id="leadDialogBadge" aria-hidden="true"><svg class="ic">
+          <use href="#i-download" />
+        </svg></span>
       <h2 id="leadDialogTitle">Book a Free Demo Class</h2>
       <p id="leadDialogSub" style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem">Attend a live practical
         session at Mohali or online.</p>
       <form class="lead-form" id="modalLeadForm" data-source="Popup Dialog" novalidate>
         <div class="form-msg" role="status" aria-live="polite"></div>
         <div class="field">
-          <label for="modalName">Your Name</label>
+          <label for="modalName">Your name</label>
           <input class="input" id="modalName" name="name" type="text" placeholder="Full name" maxlength="60">
         </div>
         <div class="field">
-          <label for="modalMobile">Mobile Number</label>
+          <label for="modalMobile">Mobile number</label>
           <input class="input" id="modalMobile" name="mobile" type="tel" inputmode="numeric"
             placeholder="10-digit mobile number" maxlength="15">
         </div>
         <div class="field">
-          <label for="modalCourse">Course / Program</label>
+          <label for="modalCourse">Course / program</label>
           <select class="input" id="modalCourse" name="course"></select>
+        </div>
+        <div class="field" id="modalEmailField">
+          <label for="modalEmail">Email (optional)</label>
+          <input class="input" id="modalEmail" name="email" type="email" autocomplete="email"
+            placeholder="you@example.com" maxlength="100">
         </div>
         <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn-primary btn-full" id="modalSubmitBtn">Submit Request</button>
+        <p class="form-note"><svg class="ic" aria-hidden="true">
+            <use href="#i-shield" />
+          </svg> Your details stay with ThinkNEXT. No spam.</p>
       </form>
     </div>
   </dialog>
@@ -8842,13 +8893,13 @@
         { cat: "Data & AI", title: "Data Science", desc: "Python, statistics, data visualization and machine learning.", img: "images/courses/data-science.jpg", logo: "https://www.thinknexttraining.com/images/data-science-training-in-chandigarh.png", url: "https://www.thinknexttraining.com/data-science-course-chandigarh.aspx" },
         { cat: "Analytics", title: "Data Analyst", desc: "Excel, SQL, Power BI and reporting for business decisions.", img: "images/courses/data-analyst.jpg", logo: "https://www.thinknexttraining.com/images/data-anylyst.jpg", url: "https://www.thinknexttraining.com/data-analyst-course-in-chandigarh.aspx" },
         { cat: "AI / ML", title: "Artificial Intelligence (AI)", desc: "Applied AI and ML workflows with hands-on projects.", img: "images/courses/ai.jpg", logo: "https://www.thinknexttraining.com/images/machine-learning-training-in-chandiarh.png", url: "https://www.thinknexttraining.com/ai-course-chandigarh.aspx" },
-        { cat: "Programming", title: "Python Training", desc: "Core to advanced Python programming and real-world apps.", img: "images/courses/python-card.jpg", logo: "images/courses/python-card.jpg", url: "https://www.thinknexttraining.com/python-training-in-chandigarh-mohali.aspx" },
+        { cat: "Programming", title: "Python Training", desc: "Core to advanced Python programming and real-world apps.", img: "images/courses/python-card.jpg", logo: "https://www.thinknexttraining.com/images/python-training-in-chandigarh.webp", url: "https://www.thinknexttraining.com/python-training-in-chandigarh-mohali.aspx" },
         { cat: "Programming", title: "Java Training", desc: "Core & advanced Java development for enterprise software.", img: "images/courses/java.jpg", logo: "https://www.thinknexttraining.com/images/java-icon.png", url: "https://www.thinknexttraining.com/java-training-in-chandigarh.aspx" },
         { cat: "Security", title: "Cyber Security", desc: "Ethical hacking concepts, network defense and lab practice.", img: "images/courses/cyber-security.jpg", logo: "https://www.thinknexttraining.com/images/cyber-security-icon.jpg", url: "https://www.thinknexttraining.com/cyber-security-course-chandigarh.aspx" },
-        { cat: "Design & Web", title: "Web Designing", desc: "HTML, CSS, JavaScript and responsive design. Take your own site live.", img: "images/courses/web-designing.jpg", logo: "images/courses/web-designing.jpg", url: "https://www.thinknexttraining.com/web-designing-training-in-chandigarh.aspx" },
-        { cat: "Design", title: "Graphic Designing", desc: "Photoshop, Illustrator, branding and social media creatives for a strong portfolio.", img: "images/courses/graphic-designing.jpg", logo: "images/courses/graphic-designing.jpg", url: "https://www.thinknexttraining.com/graphic-designing-course-in-chandigarh.aspx" },
-        { cat: "Design", title: "UI/UX Design", desc: "User research, wireframes, prototypes and interface design in modern tools.", img: "images/courses/ui-ux.jpg", logo: "images/courses/ui-ux.jpg", url: "https://www.thinknexttraining.com/ui-ux-design-course-chandigarh-mohali.aspx" },
-        { cat: "Creative", title: "Video Editing", desc: "Editing for YouTube, reels and brands with industry-standard software.", img: "images/courses/video-editing.jpg", logo: "images/courses/video-editing.jpg", url: "https://www.thinknexttraining.com/video-editing-course-chandigarh-mohali.aspx" }
+        { cat: "Design & Web", title: "Web Designing", desc: "HTML, CSS, JavaScript and responsive design. Take your own site live.", img: "images/courses/web-designing.jpg", logo: "https://www.thinknexttraining.com/images/web-designing.jpg", url: "https://www.thinknexttraining.com/web-designing-training-in-chandigarh.aspx" },
+        { cat: "Design", title: "Graphic Designing", desc: "Photoshop, Illustrator, branding and social media creatives for a strong portfolio.", img: "images/courses/graphic-designing.jpg", logo: "https://www.thinknexttraining.com/images/graphic-designing-icon.jpg", url: "https://www.thinknexttraining.com/graphic-designing-course-in-chandigarh.aspx" },
+        { cat: "Design", title: "UI/UX Design", desc: "User research, wireframes, prototypes and interface design in modern tools.", img: "images/courses/ui-ux.jpg", logo: "https://www.thinknexttraining.com/images/ui-ux-design.png", url: "https://www.thinknexttraining.com/ui-ux-design-course-chandigarh-mohali.aspx" },
+        { cat: "Creative", title: "Video Editing", desc: "Editing for YouTube, reels and brands with industry-standard software.", img: "images/courses/video-editing.jpg", logo: "https://www.thinknexttraining.com/images/video-editing-icon.png", url: "https://www.thinknexttraining.com/video-editing-course-chandigarh-mohali.aspx" }
       ];
 
       const ALL_COURSES = [
@@ -9105,21 +9156,25 @@
       const leadDialog = document.getElementById("leadDialog");
       const mediaDialog = document.getElementById("mediaDialog");
       const PRESETS = {
-        demo: { title: "Book a Free Demo Class", sub: "Attend a live class at Mohali campus or online.", btn: "Book My Free Demo" },
-        syllabus: { title: "Download Course Syllabus", sub: "Share your contact details to get syllabus & batch info.", btn: "Send Syllabus Info" },
-        workshop: { title: "Register for Free Workshop", sub: "Reserve your seat for the upcoming free hands-on workshop.", btn: "Reserve Workshop Seat" },
-        callback: { title: "Request a Quick Call Back", sub: "Leave your number and our counselor will call you during working hours.", btn: "Get a Quick Call" },
-        stipend: { title: "Check Stipend / Free Eligibility", sub: "Limited seats per batch based on eligibility.", btn: "Check My Eligibility" },
-        stream: { title: "Enquire About Training Stream", sub: "Share your details and our counselor will guide you on courses, fees & batches.", btn: "Submit Stream Enquiry" },
-        counselling: { title: "Free Career Counselling", sub: "Not sure which course fits you? Get honest guidance based on your stream and career goal.", btn: "Get Free Counselling" }
+        demo: { title: "Book a Free Demo Class", sub: "Attend a live class at Mohali campus or online.", btn: "Book My Free Demo", icon: "#i-monitor" },
+        syllabus: { title: "Download Syllabus & Brochure", sub: "Get the ThinkNEXT brochure with module-wise syllabus for all training programs.", btn: "Download Syllabus Now", icon: "#i-download" },
+        workshop: { title: "Register for Free Workshop", sub: "Reserve your seat for the upcoming free hands-on workshop.", btn: "Reserve Workshop Seat", icon: "#i-award" },
+        callback: { title: "Request a Quick Call Back", sub: "Leave your number and our counselor will call you during working hours.", btn: "Get a Quick Call", icon: "#i-phone" },
+        stipend: { title: "Check Stipend / Free Eligibility", sub: "Limited seats per batch based on eligibility.", btn: "Check My Eligibility", icon: "#i-cap" },
+        stream: { title: "Enquire About Training Stream", sub: "Share your details and our counselor will guide you on courses, fees & batches.", btn: "Submit Stream Enquiry", icon: "#i-cap" },
+        counselling: { title: "Free Career Counselling", sub: "Not sure which course fits you? Get honest guidance based on your stream and career goal.", btn: "Get Free Counselling", icon: "#i-cap" }
       };
 
       document.addEventListener("click", e => {
-        const trigger = e.target.closest("[data-open-lead]");
+        const trigger = e.target.closest("[data-open-lead], [data-lead]");
         if (trigger) {
           e.preventDefault();
-          const mode = trigger.dataset.openLead || "demo";
+          const mode = trigger.dataset.openLead || trigger.dataset.lead || "demo";
           const preset = PRESETS[mode] || PRESETS.demo;
+          const badgeUse = document.querySelector("#leadDialogBadge use");
+          if (badgeUse) badgeUse.setAttribute("href", preset.icon || "#i-cap");
+          const emailField = document.getElementById("modalEmailField");
+          if (emailField) emailField.style.display = mode === "syllabus" ? "" : "none";
           document.getElementById("leadDialogTitle").textContent = trigger.dataset.stream
             ? `Enquire: ${trigger.dataset.stream}`
             : preset.title;
@@ -9218,10 +9273,6 @@
               const titleEl = document.getElementById("heroSuccessTitle");
               if (titleEl) titleEl.textContent = `Thank You, ${name}!`;
               leadCard.classList.add("is-submitted");
-              clearTimeout(leadCard._resetTimer);
-              leadCard._resetTimer = setTimeout(() => {
-                leadCard.classList.remove("is-submitted");
-              }, 4000);
             } else {
               msgBox.classList.add("success");
               msgBox.innerHTML = `Thank you, ${name}! Our advisor will contact you shortly or you can <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">message on WhatsApp</a>.`;
